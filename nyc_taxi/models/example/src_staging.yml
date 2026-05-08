@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: staging
+    database: kestra-sandbox-492709
+    schema: zoomcamp
+    tables:
+      - name: green_tripdata
+        identifier: green_tripdata_2019_01
