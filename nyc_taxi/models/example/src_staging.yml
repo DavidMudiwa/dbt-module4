@@ -6,4 +6,5 @@ sources:
     schema: zoomcamp
     tables:
       - name: green_tripdata
-        identifier: green_tripdata_2019_01
+      - name: yellow_tripdata
+      

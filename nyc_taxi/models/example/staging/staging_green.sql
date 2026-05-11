@@ -1,10 +1,15 @@
-with source as (
-    select * from {{ source('staging', 'green_tripdata') }}
-),
+{% set green_source = source('staging', 'green_tripdata') %}
 
-renamed as (
+with source as (
+    select *,
+    row_number() over (partition by vendorid, lpep_pickup_datetime order by lpep_dropoff_datetime) as rn
+    from {{ green_source }}
+    where vendorid is not null
+)
+
     select
         -- identifiers
+        {{ dbt_utils.generate_surrogate_key(['vendorid', 'lpep_pickup_datetime']) }} as trip_id,
         cast(vendorid as integer) as vendor_id,
         {{ safe_cast('ratecodeid', 'integer') }} as rate_code_id,
         cast(pulocationid as integer) as pickup_location_id,
@@ -26,18 +31,15 @@ renamed as (
         cast(mta_tax as numeric) as mta_tax,
         cast(tip_amount as numeric) as tip_amount,
         cast(tolls_amount as numeric) as tolls_amount,
-        cast(ehail_fee as numeric) as ehail_fee,
-        cast(improvement_surcharge as numeric) as improvement_surcharge,
+        {{ optional_numeric_column(green_source, 'ehail_fee') }},
+        {{ optional_numeric_column(green_source, 'improvement_surcharge') }},
         cast(total_amount as numeric) as total_amount,
         {{ get_payment_type_description('payment_type') }} as payment_type_desc
     from source
     -- Filter out records with null vendor_id (data quality requirement)
-    where vendorid is not null
-)
+    where rn = 1
 
-select * from renamed
-
--- Sample records for dev environment using deterministic date filter
-{% if target.name == 'dev' %}
-where pickup_datetime >= '2019-01-01' and pickup_datetime < '2019-02-01'
+{% if var('is_test_run', default=True) %}
+    -- Sample records for dev environment using deterministic date filter
+    limit 100
 {% endif %}
