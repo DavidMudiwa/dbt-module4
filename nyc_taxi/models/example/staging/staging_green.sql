@@ -34,6 +34,7 @@ with source as (
         {{ optional_numeric_column(green_source, 'ehail_fee') }},
         {{ optional_numeric_column(green_source, 'improvement_surcharge') }},
         cast(total_amount as numeric) as total_amount,
+        cast(payment_type as integer) as payment_type, -- raw payment type code
         {{ get_payment_type_description('payment_type') }} as payment_type_desc
     from source
     -- Filter out records with null vendor_id (data quality requirement)
