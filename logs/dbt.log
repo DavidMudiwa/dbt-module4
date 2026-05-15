@@ -394,3 +394,89 @@ Runtime Error
 [0m11:09:11.200847 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000243D3E9DE00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000243D3D7A690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000243D3EB9590>]}
 [0m11:09:11.201197 [debug] [MainThread]: Flushing usage events
 [0m11:09:12.861946 [debug] [MainThread]: An error was encountered while trying to flush usage events
+{"data":{"log_version":3,"version":"=2.0.0-preview.175"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019e2a40-829b-7050-944c-57e52563e955","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.175","name":"MainReportVersion","pid":9512,"thread":"tokio-rt-worker","ts":"2026-05-15T06:08:51.358631Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\David\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019e2a40-829b-7050-944c-57e52563e955","level":"debug","msg":"running dbt-fusion with arguments {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":9512,"thread":"tokio-rt-worker","ts":"2026-05-15T06:08:51.358664Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019e2a40-829b-7050-944c-57e52563e955","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":9512,"thread":"tokio-rt-worker","ts":"2026-05-15T06:08:51.365323Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019e2a40-829b-7050-944c-57e52563e955","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":9512,"thread":"tokio-rt-worker","ts":"2026-05-15T06:08:51.366109Z"}}
+{"data":{"completed_at":"2026-05-15T06:08:52.401764Z","elapsed":1.0433690547943115,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019e2a40-829b-7050-944c-57e52563e955","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [1.0s]","name":"CommandCompleted","pid":9512,"thread":"tokio-rt-worker","ts":"2026-05-15T06:08:52.401977Z"}}
+[0m12:07:55.776217 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258D9B65940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258D68FB390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258DBEB7C50>]}
+
+
+============================== 12:07:55.789330 | 49523327-64fa-4d58-af7a-e7dc860f1cc5 ==============================
+[0m12:07:55.789330 [info ] [MainThread]: Running with dbt=1.11.8
+[0m12:07:55.790122 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\David\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug --project-dir C:\\Users\\David\\dbt --profiles-dir C:\\Users\\David\\.dbt --profile nyc_taxi --target dev', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m12:07:55.835264 [info ] [MainThread]: dbt version: 1.11.8
+[0m12:07:55.836490 [info ] [MainThread]: python version: 3.13.9
+[0m12:07:55.837540 [info ] [MainThread]: python path: C:\Users\David\dbt\dbt_venv\Scripts\python.exe
+[0m12:07:55.838433 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m12:07:59.121810 [info ] [MainThread]: Using profiles dir at C:\Users\David\.dbt
+[0m12:07:59.122675 [info ] [MainThread]: Using profiles.yml file at C:\Users\David\.dbt\profiles.yml
+[0m12:07:59.123388 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\David\dbt\dbt_project.yml
+[0m12:07:59.123936 [info ] [MainThread]: adapter type: bigquery
+[0m12:07:59.124384 [info ] [MainThread]: adapter version: 1.11.1
+[0m12:07:59.124886 [info ] [MainThread]: Configuration:
+[0m12:07:59.125316 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m12:07:59.125736 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m12:07:59.126154 [info ] [MainThread]: Required dependencies:
+[0m12:07:59.126599 [debug] [MainThread]: Executing "git --help"
+[0m12:07:59.173204 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m12:07:59.173700 [debug] [MainThread]: STDERR: "b''"
+[0m12:07:59.174126 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m12:07:59.174521 [info ] [MainThread]: Connection:
+[0m12:07:59.174868 [info ] [MainThread]:   method: oauth
+[0m12:07:59.175232 [info ] [MainThread]:   database: kestra-sandbox-492709
+[0m12:07:59.175614 [info ] [MainThread]:   execution_project: kestra-sandbox-492709
+[0m12:07:59.175985 [info ] [MainThread]:   schema: zoomcamp
+[0m12:07:59.176312 [info ] [MainThread]:   location: us-central1
+[0m12:07:59.176673 [info ] [MainThread]:   priority: interactive
+[0m12:07:59.177005 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m12:07:59.177317 [info ] [MainThread]:   impersonate_service_account: None
+[0m12:07:59.177627 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m12:07:59.177928 [info ] [MainThread]:   job_retries: 1
+[0m12:07:59.178282 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m12:07:59.178613 [info ] [MainThread]:   job_execution_timeout_seconds: 600
+[0m12:07:59.178971 [info ] [MainThread]:   timeout_seconds: 600
+[0m12:07:59.179340 [info ] [MainThread]:   client_id: None
+[0m12:07:59.179940 [info ] [MainThread]:   token_uri: None
+[0m12:07:59.180667 [info ] [MainThread]:   compute_region: None
+[0m12:07:59.181421 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m12:07:59.182282 [info ] [MainThread]:   gcs_bucket: None
+[0m12:07:59.182870 [info ] [MainThread]:   dataproc_batch: None
+[0m12:07:59.183790 [info ] [MainThread]: Registered adapter: bigquery=1.11.1
+[0m12:07:59.781587 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m12:07:59.782044 [debug] [MainThread]: On debug: select 1 as id
+[0m12:07:59.782401 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:08:06.986071 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=kestra-sandbox-492709&j=bq:us-central1:7fb56cae-97cd-491b-b79a-3d7d4ea57b70&page=queryresults
+[0m12:08:07.480642 [debug] [MainThread]: SQL status: OK in 0.494 seconds
+[0m12:08:08.160453 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m12:08:08.161205 [info ] [MainThread]: [31m1 check failed:[0m
+[0m12:08:08.161924 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\David\dbt\dbt_project.yml> not found
+
+[0m12:08:08.163153 [debug] [MainThread]: Command `dbt debug` failed at 12:08:08.163013 after 12.68 seconds
+[0m12:08:08.163494 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m12:08:08.163823 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258EB672060>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258EB6979B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258EB58E580>]}
+[0m12:08:08.164195 [debug] [MainThread]: Flushing usage events
+[0m12:08:09.667290 [debug] [MainThread]: An error was encountered while trying to flush usage events
+{"data":{"log_version":3,"version":"=2.0.0-preview.175"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019e2b1d-e926-7622-a217-6489323909dd","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.175","name":"MainReportVersion","pid":9416,"thread":"tokio-rt-worker","ts":"2026-05-15T10:10:41.067582Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\David\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019e2b1d-e926-7622-a217-6489323909dd","level":"debug","msg":"running dbt-fusion with arguments {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":9416,"thread":"tokio-rt-worker","ts":"2026-05-15T10:10:41.067604Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019e2b1d-e926-7622-a217-6489323909dd","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":9416,"thread":"tokio-rt-worker","ts":"2026-05-15T10:10:41.076539Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019e2b1d-e926-7622-a217-6489323909dd","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":9416,"thread":"tokio-rt-worker","ts":"2026-05-15T10:10:41.077278Z"}}
+{"data":{"completed_at":"2026-05-15T10:10:43.528783Z","elapsed":2.4614980220794678,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019e2b1d-e926-7622-a217-6489323909dd","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [2.5s]","name":"CommandCompleted","pid":9416,"thread":"tokio-rt-worker","ts":"2026-05-15T10:10:43.528981Z"}}
+[0m12:16:36.302763 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D73F645940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D73C44B390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D741997C50>]}
+
+
+============================== 12:16:36.307280 | 41c126e7-224e-40dd-9f48-cabf7706a070 ==============================
+[0m12:16:36.307280 [info ] [MainThread]: Running with dbt=1.11.8
+[0m12:16:36.308032 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\David\\.dbt', 'invocation_command': 'dbt deps', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m12:16:36.308655 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\David\dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m12:16:36.309745 [debug] [MainThread]: Command `dbt deps` failed at 12:16:36.309607 after 0.28 seconds
+[0m12:16:36.310106 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D7419BDE00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D7408C6690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001D7419D9590>]}
+[0m12:16:36.310532 [debug] [MainThread]: Flushing usage events
+[0m12:16:38.103863 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -17,10 +17,12 @@ models:
         data_type: string
         description: ""
         tests:
-          - not_null: 
-              severity: warn
-          - unique: 
-              severity: warn
+          - not_null:
+              config:
+                severity: warn
+          - unique:
+              config:
+                severity: warn
 
       - name: vendor_id
         data_type: int64
@@ -35,18 +37,22 @@ models:
         description: ""
         tests:
           - relationships:
-              to: ref('taxi_zone_lookup')
-              field: locationid 
-              severity: warn
+              arguments:
+                to: ref('taxi_zone_lookup')
+                field: locationid
+              config:
+                severity: warn
 
       - name: dropoff_location_id
         data_type: int64
         description: ""
         tests:
           - relationships:
-              to: ref('taxi_zone_lookup')
-              field: locationid 
-              severity: warn
+              arguments:
+                to: ref('taxi_zone_lookup')
+                field: locationid
+              config:
+                severity: warn
 
       - name: pickup_datetime
         data_type: timestamp
@@ -108,11 +114,12 @@ models:
         data_type: int64
         description: ""
         tests:
-        - accepted_values:
-           values: "{{vars(payment_type_values)}}"
-           severity: warn
-           qoute: false
-
+          - accepted_values:
+              arguments:
+                values: "{{ var('payment_type_values') }}"
+                quote: false
+              config:
+                severity: warn
 
       - name: payment_type_desc
         data_type: string
@@ -135,10 +142,25 @@ models:
       - name: pickup_location_id
         data_type: int64
         description: ""
+        tests:
+          - relationships:
+              arguments:
+                to: ref('taxi_zone_lookup')
+                field: locationid
+              config:
+                severity: warn
+
 
       - name: dropoff_location_id
         data_type: int64
         description: ""
+        tests:
+          - relationships:
+              arguments:
+                to: ref('taxi_zone_lookup')
+                field: locationid
+              config:
+                severity: warn
 
       - name: pickup_datetime
         data_type: timestamp
@@ -199,6 +221,7 @@ models:
       - name: payment_type
         data_type: int64
         description: ""
+
 
       - name: payment_type_desc
         data_type: string
